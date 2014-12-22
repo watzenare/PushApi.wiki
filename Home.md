@@ -66,9 +66,9 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 | Call         | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /channel     | **POST**   | *name* (string) | Creates a new channel or retrives the channel if it was created before |
-| /channel/:id | **GET**    | -      | Get the channel $id information |
+| /channel/:id | **GET**    | -      | Get the given channel information |
 | /channel/:id | **PUT**    | *name* (string) | Updates the channel information with the given one |
-| /channel/:id | **DELETE** | -      | Deletes the channel $id |
+| /channel/:id | **DELETE** | -      | Deletes the given channel |
 | /channels    | **GET**    | -      | Retrives all the channels registered |
 
 ### Theme
@@ -76,9 +76,9 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 | Call         | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /theme              | **POST**   | *range* (unicast, multicast, broadcast) | Creates a new theme or retrives the theme if it was created before |
-| /theme/:id          | **GET**    | -       | Get the theme $id information |
+| /theme/:id          | **GET**    | -       | Gets the given theme information |
 | /theme/:id          | **PUT**    | *range* (unicast, multicast, broadcast) | Updates the theme information with the given one |
-| /theme/:id          | **DELETE** | -       | Deletes the theme $id |
+| /theme/:id          | **DELETE** | -       | Deletes the given theme |
 | /themes             | **GET**    | -       | Retrives all the themes registered |
 | /theme/range/:range | **GET**    | -       | Retrives all the themes registered with the given :range |
 
@@ -87,9 +87,9 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 | Call         | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /subject     | **POST**   | *theme_name* (string), *description* (string) | Creates a new subjector retrives the subjectif it was created before |
-| /subject/:id | **GET**    | -                           | Get the subject$id information |
+| /subject/:id | **GET**    | -                           | Get the given subject information |
 | /subject/:id | **PUT**    | *theme_name* (string), *description* (string) | Updates the subjectinformation with the given one |
-| /subject/:id | **DELETE** | -                           | Deletes the subject$id |
+| /subject/:id | **DELETE** | -                           | Deletes the given subject |
 | /subjects    | **GET**    | -                           | Retrives all the subjects registered |
 
 ### Send

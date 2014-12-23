@@ -7,7 +7,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 ## Content
 
 - [Introduction](#introduction)
-- [How does API work](#how-does-api-work)
+- [How does API work?](#how-does-api-work)
   - [The basics](#the-basics)
   - [First steps](#first-steps)
   - [Authentication](#authentication)
@@ -18,20 +18,25 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
   - [Theme](#theme)
   - [Subject](#subject)
   - [Send](#send)
-- [More](#more)
 
 
 ## Introduction
 
+The PushApi is a server side project using PHP. It provides a way to notify users of different kind of events. There is the possibility to send notifications using unicast (target user), multicast (interested group) or broadcast (all users).
+
+It manages all the information related with notifications (users, events, groups, preferences...) and sends notifications when it is required.
 
 [Back to index](#content)
 
 
-## How does API work
+## How does API work?
 
 ### The basics
 
+The API manages all the methods necessary in order to send a notification. Mainly, it organitzes the different data that is obtained from the agent and handles various operations in order to stay updated with users requirements. When it is required to send a notification, it stores the request and organitzes the data that must be send foreach destination and on backdoors there are some workers that are sending the messages.
 
+It handles an internal database in order to manage the different data that is required for send notifications. If the website that is using the API has its own database, it should only add a new field into the users table in order to store the user id from the PushApi.
+ 
 
 ### First steps
 
@@ -151,10 +156,6 @@ The algorithm that generates the authentication key is a result of an MD5 encodi
 
 [Back to index](#content)
 
-
-## More
-
-[Back to index](#content)
 
 
 Thank you!

@@ -17,9 +17,6 @@
 - [Run Workers with Forever](#run-workers-with-forever)
 - [Comments](#comments)
 - [Support](#support)
-- [Pending](#pending)
-- [Documentation](#documentation)
-
 
 ## Introduction
 
@@ -158,23 +155,6 @@ Also I will be grateful if you want to make a donation, this project hasn't got 
 [![Website Button](http://www.rahmenversand.com/images/paypal_logo_klein.gif "Donate!")](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=eloi.ballara%40gmail%2ecom&lc=US&item_name=PushApi%20Developers&no_note=0&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHostedGuest&amount=5 "Contribute to the project")
 
 [Back to index](#index)
-
-
-## Pending
-
-Here are some pending tasks that aren't developed yet.
-
-- Unit testing (do mock objects simulating the DB and checking the routes and controllers).
-- To log most of the functionalities.
-- Add multilevel security (One App to rule them all).
-- Create mail template in order to send a better email.
-
-[Back to index](#index)
-
-
-## Documentation
-
-If you want to see more information about the PushApi you can check the [wiki](https://github.com/watzenare/PushApi/wiki).
 
 
 Thank you!

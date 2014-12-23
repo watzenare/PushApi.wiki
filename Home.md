@@ -8,7 +8,10 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 - [Introduction](#introduction)
 - [How does API work](#how-does-api-work)
-- [API calls](#api-calls)
+  - [The basics](#the-basics)
+  - [First steps](#first-steps)
+  - [Authentication](#authentication)
+- [API routes](#api-routes)
   - [App](#app)
   - [User](#user)
   - [Channel](#channel)
@@ -26,14 +29,62 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ## How does API work
 
+### The basics
+
+
+
+### First steps
+
+If you have installed the PushApi, you possibly don't know which are the following steps, here are the basic steps that you should take care:
+
+1. All the calls of the API need to be done with an app authentication and this can be done creating an app. The first step is [create an app](#app) and get the information returned (now you can generate the [authentication](#authentication)).
+
+2. The following step is to create [themes](#theme). This will make you think which notifications you want to generate and what targets it will have (choose the correct range).
+  - *Unicast* range to send to a user.
+  - *Multicast* range to send to a group of users that are following a channel.
+  - *Broadcast* range to send a notification to all users (i.e. newsletter).
+
+3. Create some [channels](#channel). Each channel is a group of interested users that wants to receive notifications about that channel.
+
+4. Create [users](#user), that will force to add an email to the user because it is required for the registration. It can be added users massively sending various emails separated by comma.
+
+With this steps you can now send notifications to *unicast* and *broadcast* themes because it is set, as default, that if users haven't set its preferences foreach theme, they will receive notifications for all the available devices.
+
+Once the basic steps are done, it is recommended to finnish the database configuration:
+
+1. If it is known which channels each user wants to receive information, it can be created [subscriptions](#user) for each one of them.
+
+2. Also if it is known users [preferences](#user).
+
+3. In order to have a better explanation of the mail subjects, it can be set the translations of the theme names. For each one it should be created a new [subject](#subject).
+
+> **Important for Android and iOs apps**: when the app gets the registration id from their servers, they should send to the PushApi the new identifications or the notifications won't reach its targets.
+
+Once all these steps are done, the API is correctly initialized. It can **store** the notifications with the [send](#send) route. In order to send the stored notifications, workers should be running.
+
+[Back to index](#content)
+
+### Authentication
+
+The app authentication is done via checking the request headers, a registered app must know its authentication values because it has the necessary data to generate the authentication key.
+
+Once an app is created with a given name, the API returns the creation information with two new params (an app identification and a secret). When an agent wants to use the API it must send its authentication values in order to verify that it can use the system.
+
+The authentication params must go via the request headers:
+  - In a header named **X-App-Id** it should be stored the app id received from the creation of the app.
+  - In a header named **X-App-Auth** it should be stored the app authentication generated.
+
+The algorithm that generates the authentication key is a result of an MD5 encoding, it must be a string of the name of the app followed by the current date ('Y-m-d') and followed by the secret of the app (obtained when the app is created):
+  - **MD5('app_name' + 'Y-m-d' + 'app_secret')**
+
 [Back to index](#content)
 
 
-## API calls
+## API routes
 
 ### App
 
-| Call     | Method | Params | Description |
+| Route    | Method | Params | Description |
 | :------- | :----: | :----: | :---------- |
 | /app     | **POST**   | *name* (string) | Creates a new app that can use the API |
 | /app/:id | **GET**    | -      | Get the app $id information |
@@ -43,7 +94,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ### User
 
-| Call         | Method | Params | Description |
+| Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /user                           | **POST**   | *email* (string) | Creates a new user or retrives the user if it was created before |
 | /user/:id                       | **GET**    | - | Gets the given user |
@@ -63,7 +114,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ### Channel
 
-| Call         | Method | Params | Description |
+| Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /channel     | **POST**   | *name* (string) | Creates a new channel or retrives the channel if it was created before |
 | /channel/:id | **GET**    | -      | Get the given channel information |
@@ -73,7 +124,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ### Theme
 
-| Call         | Method | Params | Description |
+| Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /theme              | **POST**   | *range* (unicast, multicast, broadcast) | Creates a new theme or retrives the theme if it was created before |
 | /theme/:id          | **GET**    | -       | Gets the given theme information |
@@ -84,7 +135,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ### Subject
 
-| Call         | Method | Params | Description |
+| Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /subject     | **POST**   | *theme_name* (string), *description* (string) | Creates a new subjector retrives the subjectif it was created before |
 | /subject/:id | **GET**    | -                           | Get the given subject information |
@@ -94,7 +145,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
 
 ### Send
 
-| Call         | Method | Params | Description |
+| Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
 | /send | **POST** | *message* (**required**), *theme* (**required**), *user_id* (optional), *channel* (optional) | Sends the notification to the target given its params |
 

@@ -1,4 +1,4 @@
-# PushApi Documentation
+# PushApi Documentation [![Analytics](https://ga-beacon.appspot.com/UA-57718174-1/pushapi/wiki?pixel)](https://github.com/watzenare/PushApi/wiki/Home)
 
 Welcome to the PushApi wiki, here you will learn the basis of the PushApi project in which you are interested to.
 

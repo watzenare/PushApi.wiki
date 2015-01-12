@@ -11,6 +11,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
   - [The basics](#the-basics)
   - [First steps](#first-steps)
   - [Authentication](#authentication)
+  - [Get Android Key](#get-android-key)
 - [API routes](#api-routes)
   - [App](#app)
   - [User](#user)
@@ -81,6 +82,20 @@ The authentication params must go via the request headers:
 
 The algorithm that generates the authentication key is a result of an MD5 encoding, it must be a string of the name of the app followed by the current date ('Y-m-d') and followed by the secret of the app (obtained when the app is created):
   - **MD5('app_name' + 'Y-m-d' + 'app_secret')**
+
+[Back to index](#content)
+
+
+### Get Android Key
+
+To use the Android notifications it must be obtained an Android Key from the [Google Cloud Platform](https://cloud.google.com/).
+
+  - Register or login.
+  - Access into the [Console](https://console.developers.google.com/project) and "Create Project" (choose the project name and create it). The project will be opened automatically.
+  - Search and open the option **APIs  & auth -> APIs** (find it into the left menu).
+  - Search the **Google Cloud Messaging for Android** API and turn it on (just touching the *OFF* button).
+  - Open the option **APIs  & auth -> Public API access** and "Create new Key" from "Public API access". Choose the "Server Key" option (it is recommended to set the server IP for more security).
+  - The APY KEY has been created.
 
 [Back to index](#content)
 

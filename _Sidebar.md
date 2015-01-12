@@ -3,6 +3,7 @@
   - [The basics](#the-basics)
   - [First steps](#first-steps)
   - [Authentication](#authentication)
+  - [Get Android Key](#get-android-key)
 - [API routes](#api-routes)
   - [App](#app)
   - [User](#user)

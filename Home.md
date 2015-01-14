@@ -151,7 +151,7 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 | /theme/:id          | **PUT**    | *range* (unicast, multicast, broadcast) | Updates the theme information with the given one |
 | /theme/:id          | **DELETE** | -       | Deletes the given theme |
 | /themes             | **GET**    | -       | Retrives all the themes registered |
-| /theme/range/:range | **GET**    | -       | Retrives all the themes registered with the given :range |
+| /themes/range/:range | **GET**    | -       | Retrives all the themes registered with the given :range |
 
 ### Subject
 

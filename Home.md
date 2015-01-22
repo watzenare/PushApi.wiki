@@ -141,6 +141,7 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 | /channel/:id | **PUT**    | *name* (string) | Updates the channel information with the given one |
 | /channel/:id | **DELETE** | -      | Deletes the given channel |
 | /channels    | **GET**    | -      | Retrives all the channels registered |
+| channel_name | **GET**    | *name* | Get the given channel information by name |
 
 ### Theme
 
@@ -152,6 +153,7 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 | /theme/:id          | **DELETE** | -       | Deletes the given theme |
 | /themes             | **GET**    | -       | Retrives all the themes registered |
 | /themes/range/:range | **GET**    | -       | Retrives all the themes registered with the given :range |
+| theme_name          | **GET**    | *name* | Get the given theme information by name |
 
 ### Subject
 

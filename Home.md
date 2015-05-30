@@ -147,7 +147,7 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 
 | Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
-| /theme              | **POST**   | *range* (unicast, multicast, broadcast) | Creates a new theme or retrives the theme if it was created before |
+| /theme              | **POST**   | *name* (string), *range* (unicast, multicast, broadcast) | Creates a new theme or retrives the theme if it was created before |
 | /theme/:id          | **GET**    | -       | Gets the given theme information |
 | /theme/:id          | **PUT**    | *range* (unicast, multicast, broadcast) | Updates the theme information with the given one |
 | /theme/:id          | **DELETE** | -       | Deletes the given theme |

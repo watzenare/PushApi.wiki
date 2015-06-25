@@ -19,6 +19,7 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
   - [Theme](#theme)
   - [Subject](#subject)
   - [Send](#send)
+- [Binary preferences](#binary-preferences)
 
 
 ## Introduction
@@ -173,6 +174,19 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 
 [Back to index](#content)
 
+
+## Binary preferences
+
+| Target    | Mask | Integer |
+| :------- | :----: | :----: |
+| None | 000 | 0 |
+| Email | 001 | 1 |
+| Smartphones | 010 | 2 |
+| Chrome | 100 | 4 |
+| All devices | 111 | 7 |
+
+
+[Back to index](#content)
 
 
 Thank you!

@@ -20,6 +20,8 @@ Welcome to the PushApi wiki, here you will learn the basis of the PushApi projec
   - [Subject](#subject)
   - [Send](#send)
 - [Binary preferences](#binary-preferences)
+  - [Why binary](#why-binary)
+  - [Current bitmask](#current-bitmask)
 
 
 ## Introduction
@@ -177,13 +179,15 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 
 ## Binary preferences
 
+### Why binary
+
 It is used a bitmask in order to know which preferences the user has chosen. If you set one device per bit, when you have to check the option set by the user, you will only need to compare that option with the device mask.
 
 For now, the PushApi only support 3 kind of target devices (emails, smartphones and chrome) so it is using 3 bits. In this case, it would be easy to know with an integer which option the user have set. The problem is, the more devices the PushApi supports, the more complexity to know in which devices the user wants to receive the Push.
 
 Here are some examples in order to understand it:
 
-With 2 devices it is like this:
+- With 2 devices it is like this:
 
 00 = 0 = none
 
@@ -196,7 +200,7 @@ With 2 devices it is like this:
 
 As you can see here, you can remember the 4 integers of the preferences and you can know what preferences have set the user. In this case, the masks used are 01 and 10.
 
-With 4 devices (a, b, c, d) there are 15 different options to be set and it would be harder to remember the integers, the easiest option you have is to set a list of constants in order to know the meaning of each number. Using a bitmap, you only have to remember the masks and the comparison with the option should be easier:
+- With 4 devices (a, b, c, d) there are 15 different options to be set and it would be harder to remember the integers, the easiest option you have is to set a list of constants in order to know the meaning of each number. Using a bitmap, you only have to remember the masks and the comparison with the option should be easier:
 
 0000 = 0 = none
 
@@ -218,6 +222,8 @@ With 4 devices (a, b, c, d) there are 15 different options to be set and it woul
 
 1111 = 15 = all devices
 
+
+### Current bitmask
 
 Here is the actual bitmask that PushApi is using:
 

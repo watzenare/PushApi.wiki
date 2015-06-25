@@ -11,3 +11,4 @@
   - [Theme](#theme)
   - [Subject](#subject)
   - [Send](#send)
+- [Binary preferences](#binary-preferences)

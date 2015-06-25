@@ -12,3 +12,5 @@
   - [Subject](#subject)
   - [Send](#send)
 - [Binary preferences](#binary-preferences)
+  - [Why binary](#why-binary)
+  - [Current bitmask](#current-bitmask)

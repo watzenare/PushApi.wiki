@@ -187,40 +187,29 @@ For now, the PushApi only support 3 kind of target devices (emails, smartphones 
 
 Here are some examples in order to understand it:
 
-- With 2 devices it is like this:
+- With 2 devices you can remember the 4 integers of the preferences and you can know what preferences have set the user. In this case, the masks used are 01 and 10.
 
-00 = 0 = none
-
-01 = 1 = email
-
-10 = 2 = smartphone (the PushApi knows which device it should send)
-
-11 = 3 = all devices
-
-
-As you can see here, you can remember the 4 integers of the preferences and you can know what preferences have set the user. In this case, the masks used are 01 and 10.
+| Mask | Integer | Target |
+| :-------: | :----: | :---- |
+| 00 | 0 | none |
+| 01 | 1 | email |
+| 10 | 2 | smartphone |
+| 11 | 3 | all devices |
 
 - With 4 devices (a, b, c, d) there are 15 different options to be set and it would be harder to remember the integers, the easiest option you have is to set a list of constants in order to know the meaning of each number. Using a bitmap, you only have to remember the masks and the comparison with the option should be easier:
 
-0000 = 0 = none
-
-0001 = 1 = a
-
-0010 = 2 = b
-
-0100 = 4 = c
-
-1000 = 8 = d
-
-0101 = 5 = only c and a
-
-...
-
-1101 = 13 = only d, c and a
-
-...
-
-1111 = 15 = all devices
+| Mask | Integer | Target |
+| :-------: | :----: | :---- |
+| 0000 | 0 | none |
+| 0001 | 1 | a |
+| 0010 | 2 | b |
+| 0100 | 4 | c |
+| 1000 | 8 | d |
+| 0101 | 5 | only c and a |
+| ... | ... | ... |
+| 1101 | 1 | only d, c and a |
+| ... | ... | ... |
+| 1111 | 1 | all devices |
 
 
 ### Current bitmask

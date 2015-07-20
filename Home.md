@@ -172,7 +172,7 @@ To use the Android notifications it must be obtained an Android Key from the [Go
 
 | Route        | Method | Params | Description |
 | :----------- | :----: | :----: | :---------- |
-| /send | **POST** | *message* (**required**), *theme* (**required**), *user_id* (optional), *channel* (optional), *subject* (optional), *delay* (optional) | Sends the notification to the target given its params |
+| /send | **POST** | *message* (**required**), *theme* (**required**), *user_id* (optional), *channel* (optional), *subject* (optional), *delay* (optional, default 3600 seconds), *time_to_live* (optional, default 86400 seconds) | Sends the notification to the target given its params |
 
 [Back to index](#content)
 
